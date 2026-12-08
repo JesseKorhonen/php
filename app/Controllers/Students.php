@@ -36,26 +36,15 @@ public function __construct()
         return $this->fail('Sorry! no student created');
     }    
         
-    /**
-     * Return the properties of a resource object.
-     *
-     * @param int|string|null $id
-     *
-     * @return ResponseInterface
-     */
     public function show($id = null)
     {
         //
     }
 
-    /**
-     * Return a new resource object, with default properties.
-     *
-     * @return ResponseInterface
-     */
-    public function new()
+    public function (findAll)
     {
-        //
+        $students = $this->student->findAll();
+        return $this->respond($students);   
     }
 
     /**

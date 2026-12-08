@@ -29,10 +29,7 @@ namespace App\Database\Migrations;
         $this->forge->addField([
         "id"=>[
         "type"=> "INT",
-        ],
-        "studentid"=>[
-        "type"=> "INT",
-        "auto_increment" => true,
+                "auto_increment" => true,
         ],
         "studentcode"=>[
         "type"=> "CHAR",
@@ -55,7 +52,7 @@ namespace App\Database\Migrations;
         ]
     ]);
     $this->forge->addUniqueKey("studentcode");
-    $this->forge->addKey("studentid", true);
+    $this->forge->addKey("id", true);
     $this->forge->addForeignKey("id", "users", "id");
     $this->forge->createTable("students");                
     $this->forge->addField([
