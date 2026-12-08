@@ -82,6 +82,6 @@ namespace App\Database\Migrations;
         {
         $this->forge->dropTable("grades");
         $this->forge->dropTable("students");
-        $this->forge->dropTable("students");
+        $this->forge->dropTable("users");
         }
     }
