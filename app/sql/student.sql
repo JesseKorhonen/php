@@ -1,2 +1,3 @@
-INSERT INTO students (studentcode, name, email, studypoints)
-VALUES('xx1234', 'xopiskelija', 'x@jamk.fi', '0');
+INSERT INTO students (studentcode, name, email)
+VALUES('xx1234', 'xopiskelija', 'x@jamk.fi');
+SELECT * from students;

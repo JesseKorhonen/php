@@ -53,7 +53,6 @@ namespace App\Database\Migrations;
     ]);
     $this->forge->addUniqueKey("studentcode");
     $this->forge->addKey("id", true);
-    $this->forge->addForeignKey("id", "users", "id");
     $this->forge->createTable("students");                
     $this->forge->addField([
     "gradeid"=>[
