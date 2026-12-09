@@ -1,0 +1,2 @@
+get http://localhost:8080/lopputyo/public/students/1
+Content-Type: application/json 

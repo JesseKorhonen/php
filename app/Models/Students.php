@@ -24,6 +24,5 @@ class Students extends Model
     "name"=> "required",
     "email"=>"required|valid_email",
     "studentcode"=> "required|regex_match[/^[A-Za-z]{2}[0-9]{4}$/]",
-    "studypoints"=> "required"
     ];   
 }
