@@ -48,8 +48,8 @@ public function __construct()
     public function show($id = null) {
         $student = $this->students->find($id);
         if ($student) {
-            $student["grades"] = $this->grades ->where("studentcode", $student["studentcode"])->findAll();
-            return $this->respond($student);
+            $student["grades"] = $this->grades ->where("studentcode", $student["studentcode"])->findAll();            
+        return $this->respond($student);
         } else {
             return $this->failNotFound('Sorry! no student found');    
         }
