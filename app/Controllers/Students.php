@@ -42,16 +42,25 @@ public function __construct()
             $student["id"] = $id;
             return $this->respondCreated($student);
         } else {
-        return $this->fail('Sorry! no student created');
+            return $this->fail('Sorry! no student created');
         }
     }
     public function show($id = null) {
-        $studentId = $this->students->find($id);
-        if ($studentId) {
-        $student["grades"] = $this->grades ->where("studentcode", $student["studentcode"])->findAll();
-        return $this->respond($studentId);
-    } else {
-        return $this->failNotFound('Sorry! no student found');    
+        $student = $this->students->find($id);
+        if ($student) {
+            $student["grades"] = $this->grades ->where("studentcode", $student["studentcode"])->findAll();
+            return $this->respond($student);
+        } else {
+            return $this->failNotFound('Sorry! no student found');    
         }
     }
+    public function findByStudentcode($studentcode = null) {
+        $student = $this->students->where("studentcode", $studentcode)->first();
+        if ($student) {
+            $student["grades"] = $this->grades ->where("studentcode", $student["studentcode"])->findAll();
+            return $this->respond($student);
+        }else {
+            return $this->failNotFound('Sorry! no student found');    
+        }
+        }
     }
