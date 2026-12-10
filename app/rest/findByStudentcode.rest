@@ -1,2 +1,2 @@
-get http://localhost:8080/lopputyo/public/students/xx1234
+get http://localhost:8080/lopputyo/public/students/findbystudentcode/xx1234
 Content-Type: application/json 

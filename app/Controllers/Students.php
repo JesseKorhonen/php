@@ -63,4 +63,35 @@ public function __construct()
             return $this->failNotFound('Sorry! no student found');    
         }
         }
+     public function addgrade() {
+        $validation = $this->validate([    
+            "coursecode"=> "required",
+            "grade"=> "required",
+            "studypoints"=> "required|integer"
+            ]);
+        if (!$validation) {
+            return $this->failValidationErrors($this->validator->getErrors());
+        }
+        $grade =[
+            "studentcode" => $this->request->getVar("studentcode"),
+            "coursecode" => $this->request->getVar("coursecode"),
+            "grade" => $this->request->getVar("grade"),
+        ];
+        $studentcode = $this->request->getVar("studentcode");
+        $studypoints = (int) $this->request->getVar("studypoints");
+                $student = $this->students->where("studentcode", $studentcode)->first();
+        if (!$student) {
+            return $this->failNotFound("error!");    
+        }
+                $this->db->transStart();
+        $this->grades->insert($grade);
+     $this->students->update($student["id"], [
+        "studypoints" => (int) $student["studypoints"] + (int)$studypoints]);
+     $this->db->transComplete();
+     if ($this->db->transStatus() === 500) {
+        return $this->fail("Grade could not be added");
+     }else {
+        return $this->respond($student);   
+     }
+        }
     }
