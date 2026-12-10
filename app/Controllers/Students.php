@@ -10,6 +10,7 @@ class Students extends ResourceController
 {    
 protected $students;
 protected $grades;
+protected $db;
 public function __construct()
     {
         $this->students = new StudentsModel();
