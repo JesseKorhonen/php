@@ -5,7 +5,7 @@ use App\Models\Students as StudentsModel;
 use App\Models\grades as GradesModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use CodeIgniter\RESTful\ResourceController;
-
+use Config\Database;
 class Students extends ResourceController
 {    
 protected $students;
@@ -14,6 +14,7 @@ public function __construct()
     {
         $this->students = new StudentsModel();
         $this->grades = new GradesModel();
+        $this->db = Database::connect();
         }
     public function index()
     {
