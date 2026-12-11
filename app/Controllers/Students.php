@@ -120,4 +120,14 @@ public function __construct()
         $student["grade"] = $newgrade["grade"];
         return $this->respond($student);
      }
+     public function findbelowlimit($studypoints = null) {
+        $students = $this->students->where("studypoints < ", $studypoints)->findAll();
+        if($students) {
+        foreach($students as &$student) {
+            $student["grades"] = $this->grades->where("studentcode", $student["studentcode"])->findAll();
+        }
+        }else{   
+        return $this->fail("Not found!");           
+        }
+        }
     }

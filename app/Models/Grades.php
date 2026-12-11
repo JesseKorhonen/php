@@ -7,7 +7,7 @@ use CodeIgniter\Model;
 class Grades extends Model
 {
     protected $table            = 'grades';
-    protected $primaryKey       = 'id';
+    protected $primaryKey       = 'gradeid';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
     protected $allowedFields    = ["studentcode", "coursecode", "grade"];
