@@ -3,5 +3,5 @@ Content-Type: application/json
 
 {
   "coursecode": "abcd-1001",
-  "grade": "5",
+  "grade": "5"
 }

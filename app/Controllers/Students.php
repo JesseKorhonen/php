@@ -97,7 +97,7 @@ public function __construct()
         return $this->respond($student);   
      }
         }
-     public function updadegrade($studentcode = null) {
+     public function updategrade($studentcode = null) {
         $validation = $this->validate([
             "coursecode" => "required",
             "grade" => "required"
