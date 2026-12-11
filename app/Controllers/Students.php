@@ -81,13 +81,14 @@ public function __construct()
         ];
         $studentcode = $this->request->getVar("studentcode");
         $studypoints = (int) $this->request->getVar("studypoints");
-                $student = $this->students->where("studentcode", $studentcode)->first();
+        $student = $this->students->where("studentcode", $studentcode)->first();
         if (!$student) {
             return $this->failNotFound("error!");    
         }
-                $this->db->transStart();
+        $student["grades"] = $this->grades ->where("studentcode", $student["studentcode"])->findAll();
+        $this->db->transStart();
         $this->grades->insert($grade);
-     $this->students->update($student["id"], [
+        $this->students->update($student["id"], [
         "studypoints" => (int) $student["studypoints"] + (int)$studypoints]);
      $this->db->transComplete();
      if ($this->db->transStatus() === 500) {

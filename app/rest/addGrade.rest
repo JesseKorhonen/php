@@ -1,7 +1,8 @@
-POST http://localhost:8080/lopputyo/public/students/addgrade/xx1234
+POST http://localhost:8080/lopputyo/public/students/addgrade
 Content-Type: application/json 
 
 {
+  "studentcode": "xx1234",
   "coursecode": "HTKP-1001",
   "grade": "3",
   "studypoints": 5
