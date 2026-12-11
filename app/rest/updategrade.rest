@@ -1,0 +1,7 @@
+PUT http://localhost:8080/lopputyo/public/students/updategrade/xx1234
+Content-Type: application/json 
+
+{
+  "coursecode": "abcd-1001",
+  "grade": "5",
+}

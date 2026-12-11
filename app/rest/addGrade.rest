@@ -3,7 +3,7 @@ Content-Type: application/json
 
 {
   "studentcode": "xx1234",
-  "coursecode": "HTKP-1001",
+  "coursecode": "abcd-1001",
   "grade": "3",
   "studypoints": 5
 }

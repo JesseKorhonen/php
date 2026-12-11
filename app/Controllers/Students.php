@@ -91,10 +91,33 @@ public function __construct()
         $this->students->update($student["id"], [
         "studypoints" => (int) $student["studypoints"] + (int)$studypoints]);
      $this->db->transComplete();
-     if ($this->db->transStatus() === 500) {
+     if ($this->db->transStatus() === false) {
         return $this->fail("Grade could not be added");
      }else {
         return $this->respond($student);   
      }
         }
+     public function updadegrade($studentcode = null) {
+        $validation = $this->validate([
+            "coursecode" => "required",
+            "grade" => "required"
+        ]); 
+        if(!$validation) {
+            return $this->failValidationErrors($this->validator->getErrors());
+        }   
+     $student = $this->students->where("studentcode", $studentcode)->first();
+        if(!$student) {
+            return $this->failNotFound("error!");    
+        }  
+     $grade = $this->grades->where(["studentcode" => $studentcode, "coursecode" => $this->request->getVar("coursecode")])->first();
+     if(!$grade) {
+        return $this->failNotFound("error!");    
+     }
+     $newgrade =[
+        "grade" => $this->request->getVar("grade")
+        ];
+        $this->grades->update($grade["gradeid"], $newgrade);
+        $student["grade"] = $newgrade["grade"];
+        return $this->respond($student);
+     }
     }
